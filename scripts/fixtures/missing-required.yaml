@@ -1,0 +1,3 @@
+# Invalid onboarding file used to prove CI fails closed. Not loaded from operators/.
+PACKAGE_NAME: broken-operator
+topology: both

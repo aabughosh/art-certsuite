@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# Poller last-seen cache (CNFCERT-1473); never commit.
+.state/
+.last-seen.json

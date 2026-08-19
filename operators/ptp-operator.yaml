@@ -1,0 +1,27 @@
+# PTP operator onboarding for ART certsuite (CNFCERT-1472 / 1473).
+# Field names match konflux-certsuite ITS/pipeline params.
+
+PACKAGE_NAME: ptp-operator
+CHANNEL_NAME: stable
+TEST_BUNDLE_REF: https://github.com/redhat-best-practices-for-k8s/konflux-certsuite.git#examples/ptp-operator-test-bundle
+CERTSUITE_LABELS: common
+IMAGES_MIRROR_SET_REF: https://github.com/redhat-cne/downstream-ptp-operator-monorepo.git@release-4.22#.tekton/images-mirror-set.yaml
+# CI secret name only. Value lives in GitLab/GitHub secrets (CNFCERT-1466).
+OCI_PUSH_SECRET: quay-certsuite-results
+
+ocpLines:
+  - "4.22"
+
+topology: both
+
+fbc:
+  # Pre-ART Konflux fragment (experimental-ptp-tenant).
+  konflux:
+    image: quay.io/redhat-user-workloads/experimental-ptp-tenant/ptp-operator-fbc-4-22
+  # ocp-build-data openshift-4.22 has no ptp FBC image. Use the shipped index + bundle.
+  # https://github.com/openshift-eng/ocp-build-data/blob/openshift-4.22/images/ptp-operator.yml
+  art:
+    kind: operator-index
+    image: registry.redhat.io/redhat/redhat-operator-index:v4.22
+    package: ptp-operator
+    bundleImage: registry.redhat.io/openshift4/ose-ptp-operator-bundle

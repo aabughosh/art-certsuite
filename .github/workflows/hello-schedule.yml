@@ -1,0 +1,29 @@
+# Stand-in for GitLab scheduled hello on the rdu-lab runner (CNFCERT-1472).
+# GitHub Actions cannot bind to the RDU hypervisor; this job only proves clone + CI.
+name: hello-schedule
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      DRY_RUN_OPERATOR:
+        description: "Optional operator YAML basename without .yaml (e.g. ptp-operator)"
+        required: false
+        default: ""
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: hello
+        run: |
+          echo "hello"
+          echo "runner=${RUNNER_NAME} job=${GITHUB_RUN_ID}"
+          date -u
+          ls operators/*.yaml
+          if [ -n "${{ inputs.DRY_RUN_OPERATOR }}" ]; then
+            test -f "operators/${{ inputs.DRY_RUN_OPERATOR }}.yaml"
+            echo "dry-run target: ${{ inputs.DRY_RUN_OPERATOR }}"
+          fi
