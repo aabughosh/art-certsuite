@@ -7,8 +7,10 @@ Operator owners are not on the hook for Konflux ITS failures.
 Stories: [CNFCERT-1472](https://redhat.atlassian.net/browse/CNFCERT-1472) (this repo),
 [CNFCERT-1473](https://redhat.atlassian.net/browse/CNFCERT-1473) (digest poller).
 
-Intended production home is `gitlab.cee.redhat.com` (runner on the RDU lab host).
-This GitHub repo is the bootstrap until that project exists.
+**Home:** [gitlab.cee.redhat.com/aabugosh/art-certsuite](https://gitlab.cee.redhat.com/aabugosh/art-certsuite)
+(GitLab CEE, internal). The GitHub copy is a bootstrap mirror until a team group exists.
+
+The RDU lab runner (`rdu-lab` tag, project-locked) waits on [CNFCERT-1471](https://redhat.atlassian.net/browse/CNFCERT-1471).
 
 ## Onboard an operator (PR / MR)
 
@@ -52,18 +54,15 @@ If ART later confirms a fragment pullspec, set `kind: fbc-fragment` and that `im
 
 Until the two-queues worker ([CNFCERT-1475](https://redhat.atlassian.net/browse/CNFCERT-1475)) exists:
 
-1. Actions → **Run workflow** (or GitLab: CI/CD → Run pipeline)
-2. Optional input `DRY_RUN_OPERATOR=ptp-operator`
+1. GitLab: **Build → Pipelines → Run pipeline** (optional `DRY_RUN_OPERATOR=ptp-operator`)
+2. The scheduled job prints `hello` on the RDU runner once [CNFCERT-1471](https://redhat.atlassian.net/browse/CNFCERT-1471) exists.
 
-The scheduled job currently prints `hello` (proves clone + runner).
+## Runners (GitLab CEE)
 
-## Runner (GitLab CEE, later)
-
-| | Value |
-|--|--------|
-| Tag | `rdu-lab` |
-| Scope | **this project only** |
-| Host | RDU hypervisor from [CNFCERT-1471](https://redhat.atlassian.net/browse/CNFCERT-1471) |
+| Job | Tag | Where |
+|-----|-----|--------|
+| `validate-operators` (MR CI) | `itup-alm-x86` | Shared GitLab CEE instance runners |
+| `hello-rdu` (schedule) | `rdu-lab` | Project-locked runner on the RDU hypervisor from [CNFCERT-1471](https://redhat.atlassian.net/browse/CNFCERT-1471) |
 
 ## Secrets (CI variables, never git)
 

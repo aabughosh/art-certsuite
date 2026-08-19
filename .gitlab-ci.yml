@@ -10,6 +10,9 @@ default:
 validate-operators:
   stage: validate
   image: python:3.12-slim
+  # GitLab CEE instance runners do not pick untagged jobs.
+  tags:
+    - itup-alm-x86
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
