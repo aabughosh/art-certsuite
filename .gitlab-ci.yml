@@ -13,9 +13,11 @@ validate-operators:
   # GitLab CEE instance runners do not pick untagged jobs.
   tags:
     - itup-alm-x86
+  # Do not use `$CI_COMMIT_BRANCH`: schedules on main set it, so validate
+  # would join the hello pipeline, sit on instance runners, and block hello.
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "push"
   before_script:
     - pip install --quiet pyyaml jsonschema
   script:
@@ -25,6 +27,8 @@ hello-rdu:
   stage: hello
   tags:
     - rdu-lab
+  # Run even if a validate job is present; do not wait on instance runners.
+  needs: []
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
     - if: $CI_PIPELINE_SOURCE == "web"

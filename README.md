@@ -59,10 +59,12 @@ Until the two-queues worker ([CNFCERT-1475](https://redhat.atlassian.net/browse/
 
 ## Runners (GitLab CEE)
 
-| Job | Tag | Where |
-|-----|-----|--------|
-| `validate-operators` (MR CI) | `itup-alm-x86` | Shared GitLab CEE instance runners |
-| `hello-rdu` (schedule) | `rdu-lab` | Project-locked runner on the RDU hypervisor from [CNFCERT-1471](https://redhat.atlassian.net/browse/CNFCERT-1471) |
+| Job | When | Tag | Where |
+|-----|------|-----|--------|
+| `validate-operators` | merge request and push only | `itup-alm-x86` | Shared GitLab CEE instance runners |
+| `hello-rdu` | schedule (and manual web) | `rdu-lab` | Project-locked runner on the RDU hypervisor from [CNFCERT-1471](https://redhat.atlassian.net/browse/CNFCERT-1471) |
+
+Scheduled pipelines must not include `validate-operators`. That job waits on instance runners and would block `hello-rdu` (GitLab runs `validate` before `hello` unless `needs: []` is set). The schedule is only the RDU hello placeholder until [CNFCERT-1471](https://redhat.atlassian.net/browse/CNFCERT-1471) registers the `rdu-lab` runner.
 
 ## Secrets (CI variables, never git)
 
